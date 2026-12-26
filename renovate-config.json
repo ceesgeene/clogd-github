@@ -1,0 +1,40 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "Shared settings for the clogd repositories: extend github>clogd/.github:renovate-config",
+  "extends": [
+    "config:recommended",
+    ":dependencyDashboard",
+    ":semanticCommits",
+    "helpers:pinGitHubActionDigests",
+    "schedule:weekly"
+  ],
+  "timezone": "Europe/Amsterdam",
+  "lockFileMaintenance": {
+    "enabled": true,
+    "automerge": true
+  },
+  "packageRules": [
+    {
+      "description": "Libraries keep their ranges broad: widen a Composer range only for a new major",
+      "matchManagers": ["composer"],
+      "rangeStrategy": "widen"
+    },
+    {
+      "description": "Cargo has no || in ranges: update Cargo.lock, replace a range only for a new major",
+      "matchManagers": ["cargo"],
+      "rangeStrategy": "update-lockfile"
+    },
+    {
+      "description": "GitHub Actions: one pull request, committed as ci(deps)",
+      "matchManagers": ["github-actions"],
+      "groupName": "GitHub Actions",
+      "semanticCommitType": "ci"
+    },
+    {
+      "description": "Merge minor and patch updates of Actions and dev dependencies once CI passes",
+      "matchUpdateTypes": ["minor", "patch", "digest", "pinDigest"],
+      "matchDepTypes": ["require-dev", "dev-dependencies", "action"],
+      "automerge": true
+    }
+  ]
+}
