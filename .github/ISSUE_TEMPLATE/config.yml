@@ -1,0 +1,14 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Spec question or proposal
+    url: https://github.com/clogd/clogd-spec/issues/new?template=1-spec.yml
+    about: Something in the spec is unclear, or should change. It goes to clogd-spec.
+  - name: Conformance vector disagreement
+    url: https://github.com/clogd/clogd-spec/issues/new?template=2-vector.yml
+    about: A vector expects something the spec does not say. It goes to clogd-spec.
+  - name: Read the specification
+    url: https://clogd.github.io/spec/
+    about: The current version of the CLOGD specification.
+  - name: Report a security vulnerability
+    url: https://github.com/clogd/.github/blob/main/SECURITY.md
+    about: Report it privately through the repository's Security tab, not as an issue.

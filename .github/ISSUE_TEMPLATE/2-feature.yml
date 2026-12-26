@@ -1,0 +1,24 @@
+name: Feature request
+description: A new option, API or adapter for a package.
+title: "Feature: "
+body:
+  - type: markdown
+    attributes:
+      value: A change to the syntax, or to what a value means, belongs in [clogd-spec](https://github.com/clogd/clogd-spec/issues/new?template=1-spec.yml).
+  - type: input
+    id: package
+    attributes:
+      label: Package
+      placeholder: clogd/core
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What you need, and why
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered

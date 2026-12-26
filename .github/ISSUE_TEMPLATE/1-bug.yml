@@ -1,0 +1,30 @@
+name: Bug
+description: A package does something the spec or its documentation says it should not.
+title: "Bug: "
+body:
+  - type: input
+    id: package
+    attributes:
+      label: Package and version
+      placeholder: clogd/core 0.1.0
+    validations:
+      required: true
+  - type: textarea
+    id: configuration
+    attributes:
+      label: Configuration
+      description: The LOG_* variables, and settings made in code such as the separator or available sinks. Mask secrets.
+      render: bash
+    validations:
+      required: true
+  - type: textarea
+    id: record
+    attributes:
+      label: Record
+      description: The record that was handled wrongly - its channel, level, message, fields and spans.
+  - type: textarea
+    id: behaviour
+    attributes:
+      label: What happened, and what you expected
+    validations:
+      required: true
