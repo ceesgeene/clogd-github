@@ -6,3 +6,4 @@ uses them only from `clogd/.github` itself, which must stay public.
 ## Contents
 
 - `profile/README.md`: shown on the organization's profile page.
+- `CODE_OF_CONDUCT.md`: the code of conduct of every repository that has none of its own.
